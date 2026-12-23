@@ -1,9 +1,12 @@
 use ratatui::text::Text;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Screen {
 	Main,
+	TooSmall,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct State {
 	pub screen: Screen,
 	pub total_clicks: i32,
@@ -17,7 +20,7 @@ pub struct State {
 impl State {
 	pub fn format_stats(&self) -> Text<'_> {
 		format!(
-			"Stats\n\n\nTotal\nClicks: {}\n\nClicks\nThis\nReset: {}\n\nResets: {}\n\nPoints\nIf\nReset: {:.2}",
+			"Stats\n\n\nTotal\nClicks: {}\n\nClicks This\nReset: {}\n\nResets: {}\n\nPoints On\nReset: {:.2}",
 			self.total_clicks, self.clicks_this_reset, self.resets, self.points_if_reset()
 		)
 		.into()

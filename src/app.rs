@@ -2,27 +2,49 @@ use color_eyre::Result;
 use crossterm::event::{self, Event, KeyCode, MouseButton, MouseEventKind};
 use ratatui::layout::Position;
 
-use crate::{state::State, ui};
+use crate::{
+	state::{Screen, State},
+	ui,
+};
+
+const MINIMUM_WIDTH: u16 = 50;
+const MINIMUM_HEIGHT: u16 = 24;
 
 pub fn run(terminal: &mut ratatui::DefaultTerminal) -> Result<()> {
 	let mut state = State::default();
+
+	if terminal.size()?.width < MINIMUM_WIDTH || terminal.size()?.height < MINIMUM_HEIGHT {
+		state.screen = Screen::TooSmall;
+	} else {
+		state.screen = Screen::Main;
+	}
 
 	loop {
 		terminal.draw(|frame| ui::render(frame, &mut state))?;
 
 		match event::read()? {
-			Event::Key(key_event) => match key_event.code {
-				KeyCode::Char('q') => break,
-				KeyCode::Char('r') => {
+			Event::Key(key_event) if key_event.code == KeyCode::Char('q') => break,
+
+			Event::Resize(w, h) => {
+				if w < MINIMUM_WIDTH || h < MINIMUM_HEIGHT {
+					state.screen = Screen::TooSmall;
+				} else {
+					state.screen = Screen::Main;
+				}
+			}
+
+			Event::Key(key_event) if state.screen == Screen::Main => {
+				if key_event.code == KeyCode::Char('r') {
 					state.cards = 0;
 					state.clicks_this_reset = 0;
 					state.resets += 1;
 					state.reset_points += state.points_if_reset();
 				}
-				_ => {}
-			},
-			Event::Mouse(mouse_event) => {
-				if let Some(card_rect) = state.card_rect && mouse_event.kind == MouseEventKind::Down(MouseButton::Left) {
+			}
+			Event::Mouse(mouse_event) if state.screen == Screen::Main => {
+				if let Some(card_rect) = state.card_rect
+					&& mouse_event.kind == MouseEventKind::Down(MouseButton::Left)
+				{
 					if card_rect.contains(Position {
 						x: mouse_event.column,
 						y: mouse_event.row,
