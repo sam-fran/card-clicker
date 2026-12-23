@@ -15,8 +15,8 @@ pub fn run(terminal: &mut ratatui::DefaultTerminal) -> Result<()> {
 				KeyCode::Char('q') => break,
 				KeyCode::Char('r') => {
 					state.cards = 0;
-					state.stats.clicks_this_reset = 0;
-					state.stats.resets += 1;
+					state.clicks_this_reset = 0;
+					state.resets += 1;
 					state.reset_points += state.points_if_reset();
 				}
 				_ => {}
@@ -28,8 +28,8 @@ pub fn run(terminal: &mut ratatui::DefaultTerminal) -> Result<()> {
 						y: mouse_event.row,
 					}) {
 						state.cards += 1;
-						state.stats.total_clicks += 1;
-						state.stats.clicks_this_reset += 1;
+						state.total_clicks += 1;
+						state.clicks_this_reset += 1;
 					}
 				}
 			}
