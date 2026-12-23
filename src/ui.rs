@@ -9,9 +9,8 @@ use ratatui::{
 	widgets::{Block, Padding, Paragraph},
 };
 
-use crate::state::{self as statemod, Screen};
+use crate::{state::{self as statemod, Screen}};
 
-// UI Style constants
 const PADDING_LEVEL: u16 = 2;
 const BACKGROUND_COLOR: Color = Color::Rgb(10, 20, 20);
 const ACCENT_COLOR: Color = Color::Rgb(180, 200, 200);
@@ -74,7 +73,7 @@ pub fn render(frame: &mut Frame, state: &mut statemod::State) {
 			frame.render_widget(Block::default().bg(BACKGROUND_COLOR), frame.area());
 			let chunks = Layout::vertical([Fill(2), Length(1), Fill(3)]).split(frame.area());
 
-			let message = Paragraph::new("Terminal too small! Please resize to at least 80x24.")
+			let message = Paragraph::new("Terminal too small! Please resize to at least 115x20")
 				.alignment(Alignment::Center)
 				.style(Style::new().bg(ACCENT_COLOR));
 			frame.render_widget(message, chunks[1]);

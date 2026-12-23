@@ -7,8 +7,8 @@ use crate::{
 	ui,
 };
 
-const MINIMUM_WIDTH: u16 = 50;
-const MINIMUM_HEIGHT: u16 = 24;
+const MINIMUM_WIDTH: u16 = 115;
+const MINIMUM_HEIGHT: u16 = 20;
 
 pub fn run(terminal: &mut ratatui::DefaultTerminal) -> Result<()> {
 	let mut state = State::default();
