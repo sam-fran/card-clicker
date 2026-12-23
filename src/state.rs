@@ -10,11 +10,11 @@ pub struct Stats {
 	resets: i32,
 }
 
-impl<'a> Into<Text<'a>> for &Stats {
-	fn into(self) -> Text<'a> {
+impl<'a> From<&Stats> for Text<'a> {
+	fn from(val: &Stats) -> Self {
 		format!(
-			"Stats\n\n\nTotal Clicks: {}\n\n Clicks This Reset: {}\n\n Resets: {}",
-			self.total_clicks, self.clicks_this_reset, self.resets,
+			"Stats\n\n\nTotal\nClicks: {}\n\nClicks\nThis\nReset: {}\n\nResets: {}",
+			val.total_clicks, val.clicks_this_reset, val.resets,
 		)
 		.into()
 	}
@@ -23,6 +23,8 @@ impl<'a> Into<Text<'a>> for &Stats {
 pub struct State {
 	pub screen: Screen,
 	pub stats: Stats,
+	pub cards: u32,
+	pub card_rect: Option<ratatui::layout::Rect>,
 }
 
 impl std::default::Default for State {
@@ -34,6 +36,8 @@ impl std::default::Default for State {
 				clicks_this_reset: 0,
 				resets: 0,
 			},
+			cards: 0,
+			card_rect: None,
 		}
 	}
 }
