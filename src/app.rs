@@ -1,5 +1,6 @@
 use color_eyre::Result;
-use crossterm::event::{self, Event, KeyCode};
+use crossterm::event::{self, Event, KeyCode, MouseButton, MouseEventKind};
+use ratatui::layout::Position;
 
 use crate::{state::State, ui};
 
@@ -10,8 +11,21 @@ pub fn run(terminal: &mut ratatui::DefaultTerminal) -> Result<()> {
 		terminal.draw(|frame| ui::render(frame, &mut state))?;
 
 		match event::read()? {
-			Event::Key(key) if matches!(key.code, KeyCode::Char('q') | KeyCode::Esc) => {
-				break;
+			Event::Key(key_event) => match key_event.code {
+				KeyCode::Char('q') => break,
+				_ => {}
+			},
+			Event::Mouse(mouse_event) => {
+				if let Some(card_rect) = state.card_rect && mouse_event.kind == MouseEventKind::Down(MouseButton::Left) {
+					if card_rect.contains(Position {
+						x: mouse_event.column,
+						y: mouse_event.row,
+					}) {
+						state.cards += 1;
+						state.stats.total_clicks += 1;
+						state.stats.clicks_this_reset += 1;
+					}
+				}
 			}
 			_ => {}
 		}

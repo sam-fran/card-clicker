@@ -5,9 +5,9 @@ pub enum Screen {
 }
 
 pub struct Stats {
-	total_clicks: i32,
-	clicks_this_reset: i32,
-	resets: i32,
+	pub total_clicks: i32,
+	pub clicks_this_reset: i32,
+	pub resets: i32,
 }
 
 impl<'a> From<&Stats> for Text<'a> {
