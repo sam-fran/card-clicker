@@ -13,6 +13,11 @@ pub fn run(terminal: &mut ratatui::DefaultTerminal) -> Result<()> {
 		match event::read()? {
 			Event::Key(key_event) => match key_event.code {
 				KeyCode::Char('q') => break,
+				KeyCode::Char('r') => {
+					state.cards = 0;
+					state.stats.clicks_this_reset = 0;
+					state.stats.resets += 1;
+				}
 				_ => {}
 			},
 			Event::Mouse(mouse_event) => {
