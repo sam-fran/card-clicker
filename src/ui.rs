@@ -12,16 +12,14 @@ use ratatui::{
 use crate::state::{self as statemod, Screen};
 
 // UI Style constants
-const PADDING_LEVEL:          u16   = 2;
-const BACKGROUND_COLOR:       Color = Color::Rgb(0, 0, 0);
-const STATS_BACKGROUND_COLOR: Color = Color::Rgb(100, 120, 120);
-const STATS_TEXT_COLOR:       Color = Color::Rgb(255, 255, 255);
-const SHOP_TEXT_COLOR:        Color = Color::Rgb(220, 235, 255);
+const PADDING_LEVEL:     u16   = 2;
+const BACKGROUND_COLOR:  Color = Color::Rgb(10, 20, 20);
+const ACCENT_COLOR:      Color = Color::Rgb(180, 200, 200);
+const STATS_TEXT_COLOR:  Color = Color::Rgb(10, 20, 20);
 
 pub fn render(frame: &mut Frame, state: &mut statemod::State) {
 	match state.screen {
 		Screen::Main => {
-			// Black background
 			frame.render_widget(Block::default().bg(BACKGROUND_COLOR), frame.area());
 
 			let chunks = Layout::default()
@@ -50,13 +48,13 @@ pub fn render(frame: &mut Frame, state: &mut statemod::State) {
 			frame.render_widget(card, card_chunk);
 
 			// STATS
-			let stats = Paragraph::new(&state.stats)
+			let stats = Paragraph::new(state.format_stats())
 				.alignment(Alignment::Center)
 				.block(Block::new().padding(ratatui::widgets::Padding::proportional(PADDING_LEVEL)))
 				.style(
 					Style::new()
 						.fg(STATS_TEXT_COLOR)
-						.bg(STATS_BACKGROUND_COLOR),
+						.bg(ACCENT_COLOR),
 				);
 			frame.render_widget(stats, stats_chunk);
 
@@ -65,8 +63,8 @@ pub fn render(frame: &mut Frame, state: &mut statemod::State) {
 			let shop = Paragraph::new(format!("Shop: {} cards\n\n{}", state.cards, rule))
 				.alignment(Alignment::Center)
 				.block(Block::new().padding(ratatui::widgets::Padding::proportional(PADDING_LEVEL)))
-				.style(Style::new().fg(SHOP_TEXT_COLOR));
+				.style(Style::new().fg(ACCENT_COLOR));
 			frame.render_widget(shop, shop_chunk);
-		} // Screen::Main
+		}
 	}
 }

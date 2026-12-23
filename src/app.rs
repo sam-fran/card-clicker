@@ -17,6 +17,7 @@ pub fn run(terminal: &mut ratatui::DefaultTerminal) -> Result<()> {
 					state.cards = 0;
 					state.stats.clicks_this_reset = 0;
 					state.stats.resets += 1;
+					state.reset_points += state.points_if_reset();
 				}
 				_ => {}
 			},
